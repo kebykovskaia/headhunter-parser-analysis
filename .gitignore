@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Специфично для headhunter-parser-analysis ---
+
+# Данные (датасеты большие — не коммитим)
+data/
+*.csv
+*.parquet
+*.jsonl
+
+# Кэш инструментов разработки и тестов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/

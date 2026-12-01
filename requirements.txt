@@ -1,0 +1,8 @@
+requests>=2.31
+tenacity>=8.2
+beautifulsoup4>=4.12
+pymorphy3>=2.0
+pydantic>=2.5
+pytest>=7.4
+responses>=0.24
+ruff>=0.4
