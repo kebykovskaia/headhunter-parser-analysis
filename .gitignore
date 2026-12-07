@@ -228,7 +228,7 @@ __marimo__/
 data/
 *.csv
 *.parquet
-*.jsonl
+*.json
 
 # Кэш инструментов разработки и тестов
 .pytest_cache/
