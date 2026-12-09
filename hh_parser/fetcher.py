@@ -1,4 +1,4 @@
-"""Сбор вакансий через HTML-парсинг hh.ru с обходом защиты."""
+"""Сбор вакансий через HTML hh.ru (HH-Lux-InitialState) с обходом защиты."""
 from __future__ import annotations
 
 import html
@@ -15,6 +15,18 @@ from bs4 import BeautifulSoup
 
 logger = logging.getLogger(__name__)
 
+HH_SEARCH_URL = "https://hh.ru/search/vacancy"
+HH_VACANCY_URL = "https://hh.ru/vacancy/{vacancy_id}"
+MAX_PAGES_PER_SEARCH = 100
+
+# Маппинг кодов опыта hh.ru → человекочитаемый вид
+_EXPERIENCE_MAP = {
+    "noExperience": "Нет опыта",
+    "between1And3": "От 1 года до 3 лет",
+    "between3And6": "От 3 до 6 лет",
+    "moreThan6": "Более 6 лет",
+}
+
 
 @dataclass
 class FetcherConfig:
@@ -29,7 +41,7 @@ class FetcherConfig:
     delay_min: float = 6.0
     delay_max: float = 12.0
     max_pages: int = 12
-    max_vacancies: int = 500
+    max_vacancies: int = 100
     items_per_page: int = 50
     fetch_description: bool = True
     proxies: Optional[List[str]] = None
@@ -43,26 +55,30 @@ class HHFetcher:
         self.session = requests.Session()
         self.session.headers.update({
             "User-Agent": self.config.user_agent,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
         })
 
     def _get_proxy(self) -> Optional[Dict[str, str]]:
-        """Возвращает случайный прокси из пула или None."""
         if not self.config.proxies:
             return None
         proxy_url = random.choice(self.config.proxies)
         return {"http": proxy_url, "https": proxy_url}
 
     def _random_delay(self, multiplier: float = 1.0):
-        """Случайная задержка между запросами."""
         delay = random.uniform(self.config.delay_min, self.config.delay_max) * multiplier
         time.sleep(delay)
 
-    def _fetch_description(self, vacancy_url: str) -> Optional[str]:
-        """Получить описание вакансии со страницы."""
+    def _fetch_vacancy_details(self, vacancy_url: str) -> Dict[str, Any]:
+        """Получить описание И навыки со страницы полной вакансии.
+
+        Возвращает:
+            {"description": str|None, "key_skills": List[str]}
+        """
+        result: Dict[str, Any] = {"description": None, "key_skills": []}
+
         if not vacancy_url:
-            return None
+            return result
 
         proxies = self._get_proxy()
         try:
@@ -71,24 +87,71 @@ class HHFetcher:
             )
             response.raise_for_status()
         except requests.exceptions.RequestException as e:
-            logger.warning("Ошибка при загрузке описания %s: %s", vacancy_url, e)
-            return None
+            logger.warning("Ошибка при загрузке страницы %s: %s", vacancy_url, e)
+            return result
 
-        soup = BeautifulSoup(response.text, "html.parser")
+        html = response.text
 
-        # Основной селектор
+        # Описание
+        soup = BeautifulSoup(html, "html.parser")
         desc_block = soup.find(attrs={"data-qa": "vacancy-description"})
         if desc_block:
-            return desc_block.get_text(separator="\n", strip=True)
+            result["description"] = desc_block.decode_contents()
+        else:
+            fallback = soup.find("div", class_=re.compile(r"vacancy-description", re.I))
+            if fallback:
+                result["description"] = fallback.decode_contents()
 
-        # Fallback
-        fallback = soup.find("div", class_=re.compile(r"vacancy-description", re.I))
-        if fallback:
-            return fallback.get_text(separator="\n", strip=True)
+        # Навыки
+        result["key_skills"] = self._extract_skills_from_html(html)
 
-        return None
+        return result
 
-    def _parse_page(self, html_text: str) -> List[Dict[str, Any]]:
+    @staticmethod
+    def _extract_skills_from_html(html: str) -> List[str]:
+        """Извлечь ключевые навыки со страницы полной вакансии.
+
+        Использует два источника:
+        1. HH-Lux-InitialState (JSON внутри <template>)
+        2. HTML-селектор li[data-qa='skills-element'] (fallback)
+        """
+        skills: List[str] = []
+        soup = BeautifulSoup(html, "html.parser")
+
+        # Источник 1: HH-Lux-InitialState
+        template_tag = soup.find("template", id="HH-Lux-InitialState")
+        if template_tag and template_tag.text:
+            try:
+                import html as html_module
+                data = json.loads(html_module.unescape(template_tag.text))
+                vacancy_data = data.get("vacancyFull", {}).get("vacancy", {})
+                raw_skills = vacancy_data.get("keySkills") or []
+                if isinstance(raw_skills, list):
+                    for s in raw_skills:
+                        if isinstance(s, str) and s:
+                            skills.append(s)
+                        elif isinstance(s, dict):
+                            name = s.get("name", "")
+                            if name:
+                                skills.append(name)
+            except Exception:
+                pass
+
+        # Если нашли в JSON — возвращаем
+        if skills:
+            return skills
+
+        # Источник 2: HTML-селектор li[data-qa='skills-element']
+        for li in soup.select("li[data-qa='skills-element']"):
+            # Текст может быть вложен в div с классом magritte-tag__label
+            label = li.select_one("[class*='tag__label']")
+            text = label.get_text(strip=True) if label else li.get_text(" ", strip=True)
+            if text and len(text) < 100:  # фильтр мусора
+                skills.append(text)
+
+        return skills
+
+    def _parse_search_page(self, html_text: str) -> List[Dict[str, Any]]:
         """Парсинг страницы поиска через HH-Lux-InitialState."""
         soup = BeautifulSoup(html_text, "html.parser")
         template_tag = soup.find("template", id="HH-Lux-InitialState")
@@ -110,37 +173,95 @@ class HHFetcher:
 
         return vacancy_results
 
-    def _extract_vacancy(self, item: Dict[str, Any]) -> Dict[str, Any]:
-        """Извлечь поля вакансии из JSON."""
-        name = item.get("name", "Не указано")
-        employer = item.get("company", {}).get("name", "Не указан")
-        compensation = item.get("compensation") or {}
-        links = item.get("links") or {}
-        vacancy_url = links.get("desktop", "")
-        vacancy_id = vacancy_url.rstrip("/").split("/")[-1] if vacancy_url else None
+    # ===== УСТОЙЧИВОЕ ИЗВЛЕЧЕНИЕ ПОЛЕЙ =====
+    @staticmethod
+    def _extract_vacancy_from_search(item: Dict[str, Any]) -> Dict[str, Any]:
+        """Извлечь поля вакансии из элемента поиска.
 
-        # Дата публикации
-        pub_time = item.get("publicationTime")
-        published_at = None
-        if isinstance(pub_time, dict):
-            published_at = pub_time.get("$")
+        Устойчив к разным форматам полей: словарь, строка, None.
+        """
+        vacancy_id = str(item.get("vacancyId") or item.get("id") or "")
+
+        # Название
+        name = item.get("name") or ""
+        if not isinstance(name, str):
+            name = str(name)
+
+        # Компания — может быть строкой или словарём
+        company = item.get("company")
+        if isinstance(company, dict):
+            employer = company.get("name", "") or company.get("visibleName", "")
+        elif isinstance(company, str):
+            employer = company
+        else:
+            employer = ""
+
+        # Ссылки
+        links = item.get("links") or {}
+        if isinstance(links, str):
+            links = {}
+        vacancy_url = links.get("desktop", "") if isinstance(links, dict) else ""
+
+        # Зарплата
+        compensation = item.get("compensation")
+        salary_from = salary_to = None
+        if isinstance(compensation, dict):
+            salary_from = compensation.get("from")
+            salary_to = compensation.get("to")
+        elif isinstance(compensation, str):
+            m = re.search(r"от\s*([\d\s]+)\s*до\s*([\d\s]+)", compensation)
+            if m:
+                salary_from = int(re.sub(r"\D", "", m.group(1)))
+                salary_to = int(re.sub(r"\D", "", m.group(2)))
+
+        # Регион
+        area_obj = item.get("area")
+        if isinstance(area_obj, dict):
+            area_name = area_obj.get("name")
+        elif isinstance(area_obj, str):
+            area_name = area_obj
+        else:
+            area_name = None
+
+        # Опыт
+        work_experience = item.get("workExperience")
+        if isinstance(work_experience, dict):
+            experience = work_experience.get("name") or _EXPERIENCE_MAP.get(
+                work_experience.get("id"), work_experience.get("id")
+            )
+        elif isinstance(work_experience, str):
+            experience = _EXPERIENCE_MAP.get(work_experience, work_experience)
+        else:
+            experience = None
+
+        # Навыки
+        key_skills_raw = item.get("keySkills") or []
+        skills: List[str] = []
+        if isinstance(key_skills_raw, list):
+            for s in key_skills_raw:
+                if isinstance(s, dict):
+                    skills.append(s.get("name", ""))
+                elif isinstance(s, str):
+                    skills.append(s)
+        skills = [s for s in skills if s]
 
         return {
             "id": vacancy_id,
             "name": name,
             "employer": employer,
-            "salary_from": compensation.get("from"),
-            "salary_to": compensation.get("to"),
-            "currency": compensation.get("currencyCode"),
-            "area": item.get("area", {}).get("name", "Не указан"),
             "url": vacancy_url,
-            "published_at": published_at,
+            "salary": {"from": salary_from, "to": salary_to},
+            "area": {"name": area_name},
+            "experience": {"name": experience},
+            "key_skills": [{"name": s} for s in skills],
+            "description": None,
         }
 
+    # ===== ПУБЛИЧНЫЙ МЕТОД ПОИСКА =====
     def search(self, query: str, *, area: int = 1) -> List[Dict[str, Any]]:
         """Поиск вакансий с пагинацией."""
         all_vacancies: List[Dict[str, Any]] = []
-        base_url = "https://hh.ru/search/vacancy"
+        base_url = HH_SEARCH_URL
 
         for page in range(self.config.max_pages):
             if len(all_vacancies) >= self.config.max_vacancies:
@@ -167,7 +288,7 @@ class HHFetcher:
                 self._random_delay(multiplier=2.0)
                 continue
 
-            items = self._parse_page(response.text)
+            items = self._parse_search_page(response.text)
             if not items:
                 logger.info("Вакансий на странице не найдено — останавливаемся")
                 break
@@ -179,15 +300,16 @@ class HHFetcher:
                     break
 
                 try:
-                    vacancy = self._extract_vacancy(item)
+                    vacancy = self._extract_vacancy_from_search(item)
 
-                    # Получение описания
                     if self.config.fetch_description and vacancy["url"]:
                         logger.info(
-                            "  [%d/%d] Описание: %s...",
+                            "  [%d/%d] Загрузка: %s...",
                             idx, len(items), vacancy["name"][:60],
                         )
-                        vacancy["description"] = self._fetch_description(vacancy["url"])
+                        details = self._fetch_vacancy_details(vacancy["url"])
+                        vacancy["description"] = details.get("description")
+                        vacancy["key_skills"] = [{"name": s} for s in details.get("key_skills", [])]
                         self._random_delay()
 
                     all_vacancies.append(vacancy)
@@ -196,7 +318,6 @@ class HHFetcher:
                     logger.warning("Ошибка обработки вакансии: %s", e)
                     continue
 
-            # Задержка перед следующей страницей
             if len(all_vacancies) < self.config.max_vacancies:
                 self._random_delay(multiplier=2.0)
 

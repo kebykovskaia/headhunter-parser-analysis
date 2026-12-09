@@ -3,27 +3,29 @@ from __future__ import annotations
 
 import json
 import logging
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Dict, List
 
 from .fetcher import FetcherConfig, HHFetcher
 from .preprocessor import raw_to_clean
-from .schemes import Vacancy
 
 logger = logging.getLogger(__name__)
+
+# Фиксированный путь сохранения
+DEFAULT_OUTPUT_PATH = "data/vacancies.json"
 
 
 @dataclass
 class ParseResult:
     """Результат работы парсера."""
 
-    count: int                          # сколько реально собрано
-    requested: int                      # сколько запрашивали
-    file_path: Optional[str]            # путь к сохранённому файлу (или None)
+    count: int
+    requested: int
+    file_path: str
     query: str
     area: int
-    vacancies: List[Dict]               # список словарей (для работы в памяти)
+    vacancies: List[Dict]
 
 
 def run_parser(
@@ -31,15 +33,18 @@ def run_parser(
     *,
     area: int = 1,
     max_vacancies: int = 100,
-    output: Optional[str] = None,
     fetch_description: bool = True,
     delay_min: float = 6.0,
     delay_max: float = 12.0,
     max_pages: int = 20,
     verbose: bool = False,
 ) -> ParseResult:
+    """Запустить парсинг вакансий hh.ru.
 
-    # Настройка логирования
+    Датасет ВСЕГДА сохраняется в data/vacancies.json.
+    Если на hh.ru вакансий меньше чем max_vacancies — ошибки не будет,
+    соберётся всё что есть.
+    """
     if verbose:
         logging.basicConfig(
             level=logging.INFO,
@@ -51,7 +56,6 @@ def run_parser(
 
     logger.info("🚀 Запуск парсера: query=%r, area=%d, max=%d", query, area, max_vacancies)
 
-    # Конфигурация
     cfg = FetcherConfig(
         max_pages=max_pages,
         max_vacancies=max_vacancies,
@@ -60,12 +64,10 @@ def run_parser(
         fetch_description=fetch_description,
     )
 
-    # Сбор данных
     fetcher = HHFetcher(cfg)
     raw_items = fetcher.search(query, area=area)
     logger.info("Сырых вакансий с поиска: %d", len(raw_items))
 
-    # Предобработка
     vacancies: List[Dict] = []
     for raw in raw_items:
         try:
@@ -76,28 +78,28 @@ def run_parser(
 
     logger.info("Обработано вакансий: %d", len(vacancies))
 
-    # Сохранение в файл (если указан путь)
-    file_path: Optional[str] = None
-    if output:
-        p = Path(output)
-        p.parent.mkdir(parents=True, exist_ok=True)
-        with open(p, "w", encoding="utf-8") as f:
-            json.dump(vacancies, f, ensure_ascii=False, indent=2)
-        file_path = str(p)
-        logger.info("💾 Сохранено в %s", file_path)
+    # ВСЕГДА сохраняем в фиксированный путь
+    output_path = Path(DEFAULT_OUTPUT_PATH)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(vacancies, f, ensure_ascii=False, indent=2)
+    logger.info("💾 Сохранено в %s", output_path)
 
     return ParseResult(
         count=len(vacancies),
         requested=max_vacancies,
-        file_path=file_path,
+        file_path=str(output_path),
         query=query,
         area=area,
         vacancies=vacancies,
     )
 
 
-def load_parsed(path: str) -> List[Dict]:
+def load_parsed(path: str = DEFAULT_OUTPUT_PATH) -> List[Dict]:
+    """Загрузить сохранённый JSON с вакансиями.
 
+    По умолчанию загружает из data/vacancies.json.
+    """
     p = Path(path)
     if not p.exists():
         raise FileNotFoundError(f"Файл не найден: {path}")
@@ -106,14 +108,13 @@ def load_parsed(path: str) -> List[Dict]:
 
 
 def to_pandas(vacancies: List[Dict]):
-
+    """Конвертировать список вакансий в pandas DataFrame."""
     try:
         import pandas as pd
     except ImportError:
         raise ImportError("Установите pandas: pip install pandas")
 
     df = pd.DataFrame(vacancies)
-    # Развернуть список навыков в строку для удобства
     if "key_skills" in df.columns:
         df["key_skills_str"] = df["key_skills"].apply(
             lambda x: ", ".join(x) if isinstance(x, list) else ""

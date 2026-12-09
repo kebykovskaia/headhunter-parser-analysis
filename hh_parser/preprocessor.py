@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import Iterable, List, Optional, Tuple
+from typing import Iterable, List, Optional
 
 from bs4 import BeautifulSoup
 
@@ -19,13 +19,13 @@ _NON_WORD_RE = re.compile(r"[^0-9a-zA-Zа-яА-ЯёЁ\-]+")
 
 
 def strip_html(text: Optional[str]) -> str:
-    # Удаляет HTML-теги и декодирует сущности
+    """Удаляет HTML-теги и декодирует сущности."""
     if not text:
         return ""
     soup = BeautifulSoup(text, "html.parser")
-    cleaned = soup.get_text(separator=" ", strip=True)  # ← изменил '\n' на ' '
+    cleaned = soup.get_text(separator=" ", strip=True)
     cleaned = _HTML_TAG_RE.sub(" ", cleaned)
-    cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()  # ← эта строка уже убирает лишние пробелы
+    cleaned = _WHITESPACE_RE.sub(" ", cleaned).strip()
     return cleaned
 
 
@@ -58,7 +58,7 @@ def lemmatize(text: str, *, stop_words: Optional[Iterable[str]] = None) -> str:
 
 
 def normalize_skills(skills: Optional[Iterable]) -> List[str]:
-    # Унификация списка навыков
+    """Унификация списка навыков."""
     if not skills:
         return []
     seen = set()
@@ -66,7 +66,12 @@ def normalize_skills(skills: Optional[Iterable]) -> List[str]:
     for raw in skills:
         if raw is None:
             continue
-        s = str(raw).strip().lower()
+        # Поддержка словарей {"name": "SQL"}
+        if isinstance(raw, dict):
+            s = raw.get("name") or raw.get("value") or ""
+        else:
+            s = str(raw)
+        s = s.strip().lower()
         s = re.sub(r"\s+", " ", s)
         if not s or s in seen:
             continue
@@ -75,61 +80,61 @@ def normalize_skills(skills: Optional[Iterable]) -> List[str]:
     return out
 
 
-def parse_salary(salary_text: Optional[str]) -> Tuple[Optional[float], Optional[float], Optional[str]]:
-    """Парсинг зарплаты из текста.
-
-    Возвращает (salary_from, salary_to, currency).
-    """
-    if not salary_text:
-        return None, None, None
-
-    cleaned = salary_text.replace("\u202f", "").replace(" ", "")
-    currency = None
-    lower_text = salary_text.lower()
-
-    if "руб" in lower_text or "₽" in salary_text:
-        currency = "RUR"
-    elif "$" in salary_text or "usd" in lower_text:
-        currency = "USD"
-    elif "€" in salary_text or "eur" in lower_text:
-        currency = "EUR"
-
-    numbers = re.findall(r"\d+", cleaned)
-    salary_from = float(numbers[0]) if len(numbers) >= 1 else None
-    salary_to = float(numbers[1]) if len(numbers) >= 2 else None
-
-    return salary_from, salary_to, currency
-
-
 def raw_to_clean(raw: dict) -> dict:
-    # Преобразует «сырой» JSON вакансии в схему Vacancy
-    # Если зарплата уже есть в числовом виде — используем её
-    sal_from = raw.get("salary_from")
-    sal_to = raw.get("salary_to")
-    currency = raw.get("currency")
+    """Преобразует «сырой» JSON вакансии в схему Vacancy (только 7 полей ТЗ)."""
+    if not isinstance(raw, dict):
+        raise TypeError(f"Ожидался dict, получен {type(raw).__name__}: {raw!r:.100}")
 
-    # Если нет — пытаемся распарсить из описания
-    if sal_from is None and sal_to is None:
-        description = raw.get("description", "")
-        sal_from, sal_to, parsed_currency = parse_salary(description)
-        if parsed_currency and not currency:
-            currency = parsed_currency
+    # Зарплата
+    salary = raw.get("salary")
+    salary_from = salary_to = None
+    if isinstance(salary, dict):
+        salary_from = salary.get("from")
+        salary_to = salary.get("to")
+    elif isinstance(salary, (int, float)):
+        salary_from = int(salary)
 
-    description_clean = lemmatize(strip_html(raw.get("description") or ""))
+    if salary_from is not None:
+        salary_from = int(salary_from)
+    if salary_to is not None:
+        salary_to = int(salary_to)
+
+    # Регион
+    area_obj = raw.get("area")
+    if isinstance(area_obj, dict):
+        area = area_obj.get("name")
+    elif isinstance(area_obj, str):
+        area = area_obj
+    else:
+        area = None
+
+    # Опыт
+    exp_obj = raw.get("experience")
+    if isinstance(exp_obj, dict):
+        experience = exp_obj.get("name") or exp_obj.get("id")
+    elif isinstance(exp_obj, str):
+        experience = exp_obj
+    else:
+        experience = None
+
+    # Описание
+    description_raw = raw.get("description") or ""
+    if not isinstance(description_raw, str):
+        description_raw = str(description_raw) if description_raw else ""
+    description_clean = lemmatize(strip_html(description_raw))
+
+    # Навыки
+    key_skills_raw = raw.get("key_skills") or []
+    if isinstance(key_skills_raw, str):
+        key_skills_raw = [key_skills_raw]
+    key_skills = normalize_skills(key_skills_raw)
 
     return {
         "id": str(raw.get("id", "")),
-        "name": raw.get("name", ""),
-        "employer": raw.get("employer", ""),
-        "salary_from": sal_from,
-        "salary_to": sal_to,
-        "currency": currency,
-        "area": raw.get("area", ""),
-        "url": raw.get("url", ""),
-        "published_at": raw.get("published_at"),
+        "salary_from": salary_from,
+        "salary_to": salary_to,
+        "area": area,
+        "experience": experience,
         "description_clean": description_clean,
-        "description": raw.get("description"),
-        "key_skills": raw.get("key_skills", []),
-        "experience": raw.get("experience"),
-        "work_format": raw.get("work_format"),
+        "key_skills": key_skills,
     }

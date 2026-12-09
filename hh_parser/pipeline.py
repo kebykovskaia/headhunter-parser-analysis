@@ -8,6 +8,7 @@ from typing import List, Optional
 
 from .fetcher import FetcherConfig, HHFetcher
 from .preprocessor import raw_to_clean
+from .runner import DEFAULT_OUTPUT_PATH
 from .schemes import Vacancy
 
 logger = logging.getLogger(__name__)
@@ -19,7 +20,7 @@ def build_dataset(
     area: int = 1,
     config: Optional[FetcherConfig] = None,
 ) -> List[Vacancy]:
-    """Полный пайплайн: сбор + предобработка."""
+    """Полный пайплайн: сбор + предобработка. Возвращает список Vacancy."""
     fetcher = HHFetcher(config)
     raw_items = fetcher.search(query, area=area)
     logger.info("Собрано %d «сырых» вакансий", len(raw_items))
@@ -35,38 +36,13 @@ def build_dataset(
     return dataset
 
 
-def save_to_json(vacancies: List[Vacancy], filename: str = "vacancies.json"):
-    """Сохранить датасет в JSON."""
+def save_to_json(vacancies: List[Vacancy], filename: str = DEFAULT_OUTPUT_PATH):
+    """Сохранить датасет в JSON (по умолчанию в data/vacancies.json)."""
     p = Path(filename)
     p.parent.mkdir(parents=True, exist_ok=True)
 
     records = [v.model_dump() for v in vacancies]
     with open(p, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)
-
-    logger.info("Сохранено %d вакансий в %s", len(vacancies), p)
-
-
-def save_to_csv(vacancies: List[Vacancy], filename: str = "vacancies.csv"):
-    """Сохранить датасет в CSV."""
-    import csv
-
-    p = Path(filename)
-    p.parent.mkdir(parents=True, exist_ok=True)
-
-    if not vacancies:
-        logger.warning("Нет данных для сохранения в CSV")
-        return
-
-    records = [v.model_dump() for v in vacancies]
-    fieldnames = records[0].keys()
-
-    with open(p, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
-        writer.writeheader()
-        for row in records:
-            row_copy = dict(row)
-            row_copy["key_skills"] = "; ".join(row_copy["key_skills"])
-            writer.writerow(row_copy)
 
     logger.info("Сохранено %d вакансий в %s", len(vacancies), p)
