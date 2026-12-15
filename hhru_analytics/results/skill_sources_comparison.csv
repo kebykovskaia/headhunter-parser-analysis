@@ -1,0 +1,300 @@
+﻿id,key_skills_count,extracted_skills_count,common_skills,only_key_skills,only_description
+140410499,5,0,,"python, аналитический склад ума, английский язык, английский — b2 — средне-продвинутый, работа с большим объемом информации",
+138564329,8,4,"docker, kubernetes, linux, python","bash, devops, gitlab, администрирование серверов linux",
+140400175,0,3,,,"postgresql, python, sql"
+140341587,4,2,sql,"collection, аналитик проблемной задолженности, проблемная задолженность",python
+139841877,4,6,"python, sql","ml, nlp","docker, kafka, kubernetes, postgresql"
+139475199,0,2,,,"python, sql"
+140261853,8,9,"docker, postgresql, sql","apache airflow, apache kafka, bi, dwh, визуализация данных","git, kafka, kubernetes, mongodb, python, redis"
+140409518,4,6,"linux, python","fastapi, posix","api, go, kafka, redis"
+140408143,1,3,python,,"api, git"
+136769966,7,6,"api, python, sql","apache kafka, pytest, rabbitmq, автоматизированное тестирование","docker, javascript, kafka"
+138970406,4,4,"postgresql, python","fastapi, rabbitmq","api, docker"
+139891389,2,10,"python, sql",,"django, docker, fastapi, git, go, java, react, redis"
+140371290,0,8,,,"django, docker, fastapi, kafka, postgresql, python, redis, sql"
+140401507,0,12,,,"api, django, docker, fastapi, flask, git, kafka, mysql, postgresql, python, redis, sql"
+137383993,0,11,,,"api, django, docker, git, javascript, linux, postgresql, python, react, redis, sql"
+139494924,14,7,"docker, fastapi, postgresql, python, redis","aiogram, alembic, apscheduler, asyncpg, celery, docker-compose, gitlab, sqlalchemy, typescript","api, git"
+139874053,8,7,"api, fastapi, postgresql, sql","celery, ms sql, pytest, sqlalchemy","docker, kafka, python"
+139705618,7,3,"django, git, python","математика, преподавание, программирование, промышленное программирование",
+139628616,4,7,python,"автоматизированное тестирование, ручное тестирование, функциональное тестирование","api, docker, git, go, java, kubernetes"
+139584287,4,12,"django, linux, python",django framework,"api, docker, fastapi, git, kafka, kubernetes, postgresql, redis, sql"
+138853060,5,4,python,"android, appium, ios, автоматизированное тестирование","git, java, linux"
+140246365,0,9,,,"api, docker, fastapi, git, kubernetes, postgresql, python, react, redis"
+140408925,1,7,python,,"api, docker, fastapi, git, linux, sql"
+140344229,1,7,python,,"api, django, fastapi, kafka, postgresql, sql"
+139870587,0,2,,,"api, python"
+140375039,8,3,"kubernetes, python","ci/cd, docker, ml, postgresql, алгоритмы и структуры данных, субд",kafka
+139559473,4,9,"postgresql, python","github, pytest","api, docker, fastapi, git, linux, redis, sql"
+139423033,0,5,,,"api, git, kafka, python, sql"
+140334753,0,8,,,"fastapi, go, kafka, kubernetes, linux, postgresql, python, redis"
+139169792,14,6,"docker, postgresql, python, sql","bi-аналитика, devops и деплой, etl, genai, llm-инжиниринг, vibe coding, интеграция ии с бизнес-системами, информационная безопасность, работа с базами данных, системная архитектура","api, git"
+139933016,1,3,python,,"django, fastapi"
+140337270,2,8,"python, react",,"api, docker, fastapi, git, javascript, postgresql"
+139486807,4,7,"django, linux, python",django framework,"docker, fastapi, git, sql"
+139260077,7,10,"django, postgresql, python, redis","apache kafka, rabbitmq, rest api","api, docker, fastapi, go, kafka, mongodb"
+140200971,6,4,"python, react","express (ssr), node.js, typescript, английский — b1 — средний","api, sql"
+139536227,5,4,python,"ci/cd, github, llm, postgresql","api, docker, git"
+140348686,0,1,,,python
+139445656,14,10,"fastapi, git, javascript, postgresql, python, sql","backend-разработка, css, django framework, frontend-разработка, fullstack-разработка, html, rest api, проектирование архитектуры по","api, django, docker, linux"
+140232418,8,7,"git, mysql, postgresql, python, sql","bpmn, erp systems, github","api, docker"
+139280430,1,6,python,,"api, docker, javascript, linux, postgresql"
+140313207,4,13,"fastapi, linux, python",django framework,"api, django, docker, flask, go, javascript, kubernetes, postgresql, react, redis"
+139430483,12,8,"docker, fastapi, postgresql, python, redis","atlassian confluence, atlassian jira, ci/cd, clickhouse, jenkins, kubernetes, rest api","api, django, sql"
+139833564,5,9,"docker, fastapi, python","django framework, pytest","django, go, kafka, postgresql, react, redis"
+140291697,3,11,"flask, postgresql, python",,"api, docker, fastapi, git, kafka, kubernetes, linux, mysql"
+136084932,5,8,"fastapi, git, linux, python, redis",,"django, docker, postgresql"
+140320594,8,6,"fastapi, linux, python, react, redis","ai, next.js, perl",api
+140288949,14,10,"kafka, kubernetes, python","angular, c#, golang, grpc, ldap, nats, oauth, oidc, openshift, qa, rabbitmq","api, docker, fastapi, git, go, postgresql, sql"
+139779563,8,8,"flask, linux, postgresql, python, sql","git, litestar sql, sqlalchemy","docker, fastapi, react"
+139535595,17,4,"postgresql, python, sql","api ozon, api wildberries, bi-инструменты, bigquery, google apps script, google sheets, google sheets api, http, json, rest api, telegram-боты, автоматизации процессов, базы данных, интеграций с 1с",api
+140358732,4,3,,"аналитические исследования, аналитическое мышление, информационные технологии, оптимизация бизнес-процессов","api, python, sql"
+140232371,7,6,"docker, postgresql, python, redis","chromadb, pgvector, qdrant","fastapi, kubernetes"
+139363612,2,8,"linux, python",,"api, django, docker, flask, postgresql, redis"
+139861072,3,3,python,"pytest, интеграционное тестирование","api, kafka"
+140260379,0,3,,,"kubernetes, linux, python"
+139359178,0,4,,,"api, git, linux, python"
+138362961,0,4,,,"docker, git, kafka, python"
+140319221,4,3,python,"it, маркетплейс, торговая площадка","postgresql, sql"
+140114980,12,12,"docker, fastapi, git, kubernetes, linux, postgresql, python, react, sql","ci/cd, sqlalchemy, typescript","api, javascript, redis"
+139626177,11,3,"git, linux, python","c++, cmake, computer vision, opencv, алгоритмы и структуры данных, линейная алгебра, математическая статистика, обработка изображений",
+140291117,6,6,"docker, python, sql","appium, playwright, qa","api, git, linux"
+140254900,9,9,"linux, postgresql, python","backend, django framework, django rest framework, drf, sql, управление командой","django, docker, fastapi, kafka, kubernetes, redis"
+140253120,3,3,python,"ai, selenium","api, sql"
+139422070,16,6,"docker, fastapi, postgresql, python","authlib, ci, elasticsearch, gitlab, joserfc, playwright, sentry, sqitch, sqlaichemy (async), typescript, vite, vue 3","kubernetes, react"
+139421303,12,11,"javascript, kubernetes, mongodb, mysql, postgresql, python","ansible, gitlab ci, helm, oauth 2.0, sentry, разработка по","api, django, docker, java, react"
+139895211,2,3,linux,c/c++,"mongodb, python"
+139254723,8,7,"docker, kubernetes, mongodb, postgresql, python","clickhouse, golang, rabbitmq","go, linux"
+140253526,0,4,,,"api, docker, java, python"
+138253376,5,4,"docker, linux, python","embedded, lan",api
+139299266,0,6,,,"api, javascript, mysql, postgresql, python, sql"
+140234775,0,2,,,"api, python"
+140233903,13,8,"docker, git, kafka, kubernetes, postgresql, python, redis, sql","ci/cd, clickhouse, data analysis, etl, hadoop",
+140233473,0,5,,,"api, fastapi, kafka, postgresql, python"
+140204936,0,9,,,"api, docker, fastapi, git, kafka, linux, postgresql, python, react"
+140138052,14,7,"git, postgresql, python, sql","allure, apache kafka, jenkins, playwright, rest api, selenium, websocket, автоматизированное тестирование, регрессионное тестирование, тест-дизайн","api, java, kafka"
+140048010,6,8,"git, python","django framework, github, rest api, sql","api, django, docker, kafka, postgresql, redis"
+140163416,4,3,linux,"http, network, tcp","python, sql"
+140111856,0,7,,,"api, fastapi, kafka, kubernetes, postgresql, python, sql"
+140111797,0,2,,,"api, python"
+140157858,4,0,,"git, linux, python, sql",
+140128458,1,2,,английский — a1 — начальный,"linux, python"
+140232324,0,2,,,"python, sql"
+139993567,0,5,,,"docker, kafka, kubernetes, python, sql"
+139201995,2,3,"fastapi, python",,api
+140091857,18,9,"docker, fastapi, git, redis","alembic, apscheduler, github actions, httpx, mypy, pandas, postgresql 16, pydantic 2, pytest, python 3.12 (asyncio), ruff, sqlalchemy 2, uv, серверы на ubuntu 24.04 с systemd и nginx","api, kafka, linux, postgresql, python"
+140160190,9,4,"javascript, postgresql, python, sql","css, frappe framework, jinja2, jquery, ubuntu",
+140203386,1,10,python,,"api, docker, fastapi, go, kafka, linux, postgresql, redis, sql"
+140091553,0,7,,,"docker, fastapi, javascript, kafka, postgresql, python, react"
+133763098,0,5,,,"docker, fastapi, kafka, postgresql, python"
+139171674,0,5,,,"api, fastapi, git, kafka, python"
+140027925,6,12,"fastapi, flask, python","django framework, rest api, swagger","api, django, docker, git, kafka, mysql, postgresql, redis, sql"
+140016772,9,5,"docker, fastapi, mongodb, python","clickhouse, git, linux, rest api, yandex cloud",api
+140018731,0,4,,,"docker, git, linux, python"
+137339427,0,6,,,"django, docker, flask, git, linux, python"
+140130254,5,10,"linux, python","celery, django framework, django rest framework","api, django, docker, git, go, java, mysql, redis"
+140129379,0,4,,,"docker, linux, postgresql, python"
+140112639,11,7,"docker, fastapi, git, postgresql, python, redis","event-driven, onvif, opencv, rabbitmq, rest api",api
+139763439,3,4,python,"dwh, greenplum","docker, kafka, sql"
+138782591,0,3,,,"api, fastapi, python"
+135690129,0,4,,,"api, git, linux, python"
+139921203,10,5,"fastapi, git, postgresql, python","apache kafka, celery, django framework, docker, kubernetes, sql",api
+140129829,0,7,,,"docker, fastapi, mysql, postgresql, python, react, redis"
+140047256,0,4,,,"docker, fastapi, flask, redis"
+138179963,5,5,"git, postgresql, python","ci/cd, postman","api, sql"
+139955167,5,11,"docker, fastapi, git, postgresql, python",,"api, django, kafka, linux, redis, sql"
+140111104,0,5,,,"api, git, linux, python, sql"
+140111017,0,5,,,"api, git, linux, python, sql"
+139887205,1,8,python,,"docker, git, kafka, kubernetes, linux, redis, sql"
+140110573,0,3,,,"api, docker, python"
+139872597,0,6,,,"api, go, kafka, linux, python, redis"
+139860337,5,6,"fastapi, python","питон, программист, разработчик","docker, kafka, postgresql, redis"
+138932830,3,1,python,"linux, pytorch",
+140112679,3,6,python,"graphrag, llm","api, docker, git, linux, sql"
+139964993,10,8,"docker, kubernetes, sql","elk, grafana, langchain, llm, nosql, prometheus, rag","fastapi, flask, git, kafka, python"
+140028505,5,6,"git, python, sql","postgresql, английский язык","docker, kafka, linux"
+140078836,0,7,,,"api, docker, fastapi, kubernetes, postgresql, python, react"
+140019406,0,5,,,"api, kubernetes, postgresql, python, sql"
+138968876,0,10,,,"django, docker, flask, git, kubernetes, linux, mongodb, postgresql, python, redis"
+140155943,1,1,,python,api
+139928148,0,3,,,"linux, python, sql"
+139927241,13,6,"fastapi, postgresql, python, redis","apache kafka, atlassian confluence, atlassian jira, docker, elasticsearch, jenkins, opensearch, openshift, rabbitmq","kafka, sql"
+138166035,6,4,"docker, git, python","linux, pytest, автоматизация тестирования",api
+139171547,0,8,,,"api, django, fastapi, flask, postgresql, python, redis, sql"
+140051615,11,6,"git, linux, python","gitlab ci, playwright, pytest, qa automation engineer, rest api, selenium, zephyr scale, написание автотестов","api, docker, kubernetes"
+140074915,15,13,"django, fastapi, git, go, javascript, linux, python, redis","celery, docker compose, gunicorn, jinja2, nginx, pytest, uvicorn","api, docker, postgresql, react, sql"
+139630638,5,2,python,"c#, power shell, vba, фриланс",api
+140024246,0,3,,,"git, python, sql"
+139881541,0,9,,,"api, docker, fastapi, git, kafka, postgresql, python, redis, sql"
+139868497,15,5,"docker, fastapi, postgresql, python","api, asyncio, asyncpg, git, gitlab ci, linux, numpy, pytest, rest, sqlalchemy, английский — b1 — средний",kubernetes
+133774077,0,8,,,"api, django, fastapi, flask, mongodb, postgresql, python, sql"
+139986606,1,2,,обучение и развитие,"git, python"
+139826509,10,6,,"ai-агенты, channel manager, claude, codex, cursor, outbox, pms, saga, английский — b1 — средний, бронирование","api, docker, fastapi, postgresql, python, redis"
+139821112,0,2,,,"python, sql"
+139911057,0,5,,,"api, docker, fastapi, linux, python"
+140074978,6,4,"docker, git, python","linux, pytest, автоматизация тестирования",api
+139805886,3,10,"postgresql, python",django framework,"api, django, docker, git, kafka, kubernetes, redis, sql"
+139696636,0,13,,,"api, django, docker, fastapi, flask, git, kafka, kubernetes, mysql, postgresql, python, redis, sql"
+139684757,4,8,"django, fastapi, postgresql, python",,"docker, kafka, redis, sql"
+139989121,8,4,"api, javascript, php, python","1c, bitrix, веб-программирование, субд",
+139892755,0,7,,,"docker, go, kafka, kubernetes, postgresql, python, redis"
+139065241,0,5,,,"api, docker, fastapi, kubernetes, python"
+139654581,6,6,"fastapi, python, sql","dwh, mcp, postgresql","docker, kafka, kubernetes"
+140090264,4,3,python,"qa, автоматизация тестирования, стажировка","api, git"
+139731726,13,6,"fastapi, linux, python","django framework, git, postgresql, алгоритмы и структуры данных, анализ кода, анализ требований, наставничество, оптимизация кода, тестирование по, управление требованиями","django, docker, kubernetes"
+139724886,6,7,"docker, python, sql","pytest, requests, rest api","api, kafka, kubernetes, linux"
+138973132,0,10,,,"api, django, docker, fastapi, git, linux, postgresql, python, redis, sql"
+139909291,10,3,"docker, linux, python","152-фз, compose, docker-compose, llm, systemd, агенты, боты",
+139846419,8,8,"linux, postgresql, python, sql","clickhouse, django framework, elasticsearch, pytest","api, fastapi, go, kafka"
+139844616,0,2,,,"python, sql"
+137423056,4,4,,"playwright, postman, pytest, swagger","api, javascript, python, sql"
+139818217,11,7,"docker, fastapi, git, postgresql, python, redis","apache kafka, asyncio, ci/cd, litestar, sqlalchemy",kafka
+136784130,4,7,python,"django rest framework, наставничество, онбординг","django, docker, git, kubernetes, linux, postgresql"
+139559170,4,7,python,"agile, django framework, github","django, docker, fastapi, git, kafka, postgresql"
+139804614,6,9,"fastapi, postgresql, python, redis","docker-compose, оптимизация кода","api, docker, git, linux, sql"
+139989283,4,8,"fastapi, python","django framework, английский — b1 — средний","api, django, docker, git, linux, redis"
+139790960,6,10,"docker, flask, git, postgresql, python",django framework,"api, django, fastapi, javascript, sql"
+139933922,9,2,python,"github, poetry, pytest, английский язык, английский — a2 — элементарный, деловая коммуникация, наставничество, программирование",git
+139528141,7,13,"postgresql, python","celery, clickhouse, mongodb, nosql, sqlalchemy","api, django, docker, fastapi, flask, git, kafka, kubernetes, mysql, redis, sql"
+139917618,5,4,"fastapi, python","apache kafka, clickhouse, управление командой","kafka, kubernetes"
+139857547,11,8,"docker, fastapi, postgresql, python, sql","apache airflow, clickhouse, etl, git, linux, rest api","api, java, kubernetes"
+139843568,0,2,,,"python, sql"
+137878540,0,10,,,"api, django, docker, fastapi, kafka, mongodb, postgresql, python, redis, sql"
+139539080,0,10,,,"api, django, docker, fastapi, flask, git, javascript, linux, postgresql, python"
+139975315,0,3,,,"api, docker, python"
+139894310,15,5,"docker, git, postgresql, python","c#, fastapi, langchain, langgraph, llm, prompt engineering, rag, rest api, scrum, typescript, векторные базы данных",api
+139993537,12,8,"linux, python, sql","5g, apache jmeter, aqa, grpc, locust, playwright, pytest, rest api, selenium","api, docker, git, kafka, mongodb"
+139719188,5,3,"linux, python","c++, esp32, stm32",go
+139940686,4,6,"api, linux, python",html,"docker, fastapi, javascript"
+139672517,10,7,"api, linux, python","bash, kafka, postman, pytest, selenium, автоматизированное тестирование, ручное тестирование","docker, git, java, postgresql"
+139877353,5,10,"docker, kubernetes, python","asyncio, алгоритмы и структуры данных","api, fastapi, go, java, kafka, postgresql, redis"
+139584938,0,9,,,"docker, git, go, kubernetes, linux, mongodb, postgresql, python, redis"
+139812000,0,5,,,"api, fastapi, kafka, postgresql, python"
+139795839,12,1,python,"computer vision, g-code, llm, machine learning, nx cam, nx open, ескд, механообработка, постпроцессор, технологический процесс, чпу",
+135992534,12,10,"linux, python, sql","bash, bios, embedded, firmware, gitlab ci, hardware, jenkins, raid, rest api","api, docker, fastapi, flask, git, javascript, kubernetes"
+138957222,0,6,,,"api, docker, git, postgresql, python, sql"
+139738683,0,2,,,"git, python"
+139579832,0,9,,,"api, docker, fastapi, git, kubernetes, postgresql, python, redis, sql"
+139800528,9,7,"docker, git, javascript, mysql, python","django framework, html, php, обучение и развитие","api, django"
+139691432,0,9,,,"api, docker, fastapi, go, kubernetes, postgresql, python, react, redis"
+139793529,2,9,"api, python",,"docker, git, kafka, kubernetes, php, postgresql, sql"
+139537253,2,3,python,pytest,"git, linux"
+139537464,0,3,,,"docker, go, python"
+139533555,0,7,,,"api, docker, fastapi, kubernetes, postgresql, python, redis"
+138916417,2,3,python,тестирование,"docker, kubernetes"
+139653749,0,8,,,"api, docker, fastapi, kafka, linux, postgresql, python, react"
+139741314,10,5,"python, redis, sql","apache kafka, grafana, grpc, it, prometheus, ит, торговая площадка","kafka, postgresql"
+139621215,0,8,,,"api, docker, fastapi, kafka, kubernetes, postgresql, python, sql"
+138612948,0,4,,,"api, docker, python, sql"
+139609954,6,2,python,"allure, kafka, playwright, pytest, zephyr",api
+139820635,0,8,,,"api, docker, fastapi, kafka, kubernetes, postgresql, python, redis"
+139684873,2,8,python,atlassian jira,"api, docker, fastapi, kafka, postgresql, redis, sql"
+139742761,6,4,"linux, python","c++, pwm, raspberry pi, stm32","docker, git"
+139739170,4,4,python,"qa, автоматизация, тестирование","git, postgresql, sql"
+139858405,0,2,,,"api, python"
+138852815,8,10,python,"ci/cd, gitlab, java, jenkins, pytest, selenium, teamcity","api, docker, go, kafka, kubernetes, php, postgresql, redis, sql"
+139526552,0,5,,,"api, git, kafka, python, sql"
+138603875,1,7,python,,"api, docker, kubernetes, linux, mysql, redis"
+139583749,4,8,"linux, python, sql",алгоритмы и структуры данных,"api, docker, fastapi, git, postgresql"
+139670878,3,5,"fastapi, postgresql",apache kafka,"api, kafka, python"
+140411108,0,2,,,"python, sql"
+137044794,5,5,"postgresql, python","gitlab, llm, rag","api, docker, fastapi"
+139533770,23,7,"docker, git, postgresql, python","alertmanager, apache airflow, apache flink, apache kafka, clickhouse, data profiling, ddl/dml, etl/elt, grafana, iot, jira/wiki, kafka streams, loki, nats, opensearch, pandas, portainer, rabbitmq, spark streaming","api, kafka, sql"
+137805930,7,7,"django, docker, git, postgresql, python","английский — a1 — начальный, информационные технологии","api, linux"
+138750011,17,8,"docker, fastapi, git, linux, postgresql, python, redis","ai, celery, ci/cd, code review, llm, ml, pydantic, rabbitmq, sqlalchemy, английский — b2 — средне-продвинутый",api
+139546299,2,8,python,grpc,"api, docker, kafka, kubernetes, linux, redis, sql"
+139534832,5,3,"git, python","c++, ctypes, cython",linux
+140380500,4,3,"python, react",".net framework, typescript",api
+139485307,0,5,,,"api, fastapi, kafka, postgresql, python"
+136371723,2,8,python,golang,"api, django, docker, git, go, kubernetes, linux"
+140397615,5,4,"python, sql","dwh, etl, rest api","api, kafka"
+137539539,10,3,linux,"appsec, c/c++, ci/cd, dast, git, sast, информационная безопасность, сетевая атака, сканеры безопасности","java, python"
+135237472,0,1,,,python
+139586198,4,8,"python, sql","rest api, soar","api, docker, kafka, linux, mysql, postgresql"
+139909458,5,1,python,"dl, llm, vla, английский — b1 — средний",
+137323217,4,3,"linux, python","embedded, pytest",git
+139663634,1,8,python,,"api, docker, fastapi, git, postgresql, redis, sql"
+138528097,18,4,"docker, linux, python","afl++, ansible, appsec, c/c++, ci/cd, clang, dast, devsecops, gitlab ci, jenkins, libfuzzer, proxmox, sast, svace, terraform",java
+140399609,1,2,,английский — b2 — средне-продвинутый,"python, sql"
+139954998,11,8,"docker, kubernetes, linux, postgresql","bash, ci/cd, configmap, helm, ingress, nginx, openshift","java, python, react, redis"
+139746732,11,3,"git, python, sql","atlassian confluence, atlassian jira, bdd, gherkin, jenkins, pytest, автоматизация, ручное тестирование",
+139562162,13,12,"docker, fastapi, linux, postgresql, python","apache kafka, clickhouse, golang, grafana, grpc, opencv, pandas, pytorch","api, flask, git, go, java, kafka, sql"
+140400109,7,2,"python, sql","bi-инструменты, bpmn, c#, dwh, etl/elt",
+137330643,8,1,python,"c++, cuda, ml, pytorch, research, алгоритмы и структуры данных, английский — b1 — средний",
+139546469,4,7,"fastapi, postgresql, python",backend,"api, docker, kubernetes, redis"
+138162734,0,2,,,"python, sql"
+139443223,3,8,"fastapi, python",asyncio,"api, docker, kafka, kubernetes, postgresql, redis"
+136565306,0,6,,,"api, fastapi, git, mongodb, postgresql, python"
+138561255,0,5,,,"api, fastapi, postgresql, python, sql"
+140410475,10,8,"docker, linux, python, sql","ai агент, git/gitlab, llm, ml / ai, rag, векторные бд","api, fastapi, git, postgresql"
+137856633,3,2,sql,"анализ данных, аналитическое мышление",python
+139765253,7,7,"docker, kubernetes, linux, python","devops, k8s, sre","django, git, redis"
+134332446,0,0,,,
+139954996,13,6,"java, postgresql, react, redis","flyway, junit, liquibase, mobx, playwright, rabbitmq, spring security, typescript, vitest","api, python"
+139496302,5,4,python,"git, linux, английский язык, постановка задач разработчикам","api, postgresql, redis"
+139575373,14,2,,"agile project management, b2b продажи, java, автоматизация, английский язык, асу тп, деловая коммуникация, обучение и развитие, организаторские навыки, постановка задач разработчикам, проведение презентаций, разработка технических заданий, техническое обслуживание, управление командой","api, python"
+140400061,5,3,"python, sql","a/b тесты, apache airflow, catboost",git
+137372651,12,6,,"ai, awq, dify, gguf, gptq, gpu, llm, ollama, python (fastapi), rag, tgi, vllm","api, docker, fastapi, linux, postgresql, python"
+139874380,0,2,,,"python, sql"
+139766534,10,4,"kubernetes, python","bare-metal, ci/cd, gitops, golang, grafana, loki, prometheus, typescript","go, linux"
+140410208,26,7,"docker, linux, python","acunetix, amass, burp suite, dirsearch, feroxbuster, ffuf, ips, iptables, javascript, maxpatrol, nessus, ngfw, nmap, nuclei​​​​​​​, osint, owasp zap, pentest, subfinder, tcp/ip, waf, английский — b1 — средний, информационная безопасность, тестирование на проникновение","django, go, java, mysql"
+139738713,14,6,"docker, linux, mongodb, postgresql, python","1с: предприятие, bash, hyper-v, ms sql, vmware, windows, администрирование серверов linux, виртуализация, сетевые технологии",sql
+139629922,14,6,"docker, git, python, sql","asyncio, langchain, langgraph, llm, openai api, rag, rest api, speech-to-text, text-to-speech, voice ai","api, fastapi"
+138611628,11,1,python,"c++, dsp, fhss, fpga, matlab, ofdm, алгоритмы цос, с, цифровая обработка сигналов, цос",
+139459591,0,4,,,"api, postgresql, python, sql"
+140397459,10,5,python,"ai, api llm, java, llm, rag-системы, sdd, автоматизация бизнес-процессов, вайбкодинг, ии","api, docker, git, javascript"
+139357680,4,2,,"data science, ml-модели, mlops, кредитный скоринг","python, sql"
+138624446,4,6,"python, sql","rest, тестирование","api, docker, git, postgresql"
+139276964,11,7,"git, python","css, dash, figma, flask, html, html5, numpy, pandas, ux","api, fastapi, javascript, postgresql, react"
+140376286,4,5,,"dast, keyclock, sast, sca","api, git, javascript, linux, python"
+139585479,6,2,"linux, python","ardupilot, c++, px4, ros2",
+140088304,7,5,"react, sql","dwh, etl, salesforce, snowflake, английский — b2 — средне-продвинутый","api, git, python"
+140398969,7,3,"python, sql","apache airflow, clickhouse, etl, анализ данных, визуализация данных",api
+123070362,0,1,,,python
+140393341,0,2,,,"python, sql"
+137299656,12,1,python,"ddr3, fpga, git, gitlab, verilog, vhdl, xilinx, ацп, плис, с++, цап",
+127216365,11,2,sql,"ms powerpoint, анализ инвестиционных проектов, знание способов построения риск-метрик el, dr, сor, npl, кредитные риски, математическая статистика, математическое моделирование, опыт в автоматизации рутинных отчётов и аналитики на базе python, vba, опыт расчёта резервов на возможные потери по ссудам на основе мсфо-9 и/или 590-п, построение матриц миграции и винтажного анализа кредитного риска, финансовое моделирование",python
+140389030,0,6,,,"docker, fastapi, postgresql, python, react, redis"
+137596384,0,1,,,python
+137596981,0,1,,,python
+140400951,1,1,python,,
+139388153,18,2,"python, sql","airflow, data lake, dbt, dji osdk, dwh, flink, influxdb, iot, kafka, llm, mavlink, numpy, pandas, scikit-learn, spark, timescaledb",
+139704252,5,4,linux,"ansible, windows server, администрирование серверов linux, администрирование сетевого оборудования","docker, git, python"
+133099243,9,1,python,"aqa, c, автоматизированное тестирование, алгоритмы и структуры данных, написание автотестов, разработка методики испытаний, разработка по, тестирование",
+140385310,0,4,,,"kafka, linux, python, redis"
+139480969,0,1,,,python
+139671287,1,6,python,,"api, docker, fastapi, flask, sql"
+139003360,9,5,"api, docker, python","ai-модели, inference, llm, rag, rest api, sql","postgresql, redis"
+136657377,21,3,"git, linux, python","ansible, asic, bash, centos, docker, fpga, jenkins, l2, l3, pytest, scapy, ubuntu, vlan, знание сетевого оборудования, опыт разработки драйверов, с, с++, тестирование",
+133504880,4,1,python,"ms office, английский язык, английский — b2 — средне-продвинутый",
+139882379,8,2,sql,"ad-hoc, capacity planning, excel, wms/tms, математическая статистика, ресурсное планирование, складская логистика",python
+139692537,3,2,"python, sql",машинное обучение,
+139256054,2,7,,"apache airflow, superset","api, docker, git, linux, mysql, python, sql"
+140367786,0,6,,,"git, java, kafka, postgresql, python, sql"
+140399708,0,2,,,"linux, python"
+140072867,0,8,,,"api, django, docker, fastapi, go, postgresql, python, react"
+140079911,10,3,"linux, python, sql","helpdesk, itil, ведение переписки, деловая переписка, деловое общение, стрессоустойчивость, техническая поддержка",
+133504597,2,2,linux,администрирование сетевого оборудования,python
+139568209,4,1,,"power bi, анализ данных, аналитическое мышление, работа с большим объемом информации",python
+140317916,3,1,python,"аудит информационной безопасности, информационная безопасность",
+140410010,11,7,"docker, java, kubernetes, linux","ansible, apache spark, bash, big data, devops, hadoop, базы данных","git, python, sql"
+138055698,7,8,"docker, linux, postgresql, python, sql","oracle, rest api","api, git, kafka"
+140410725,0,2,,,"python, sql"
+140393266,7,6,"docker, git, linux, mongodb, python","ansible, networks",javascript
+139106541,9,6,"linux, postgresql","ms sql, powershell, wireshark, администрирование iis, nginx, администрирование windows, linux, внедрение систем информационной безопасности, субд","api, go, python, sql"
+140261942,0,4,,,"docker, mysql, postgresql, python"
+140398668,0,2,,,"python, sql"
+137645084,0,1,,,python
+138748163,0,2,,,"python, sql"
+140373842,4,2,,"power pivot, power query, бюджетирование закупок, планирование ассортимента","python, sql"
+140400893,5,7,sql,"idm, itsm, python 3+, суузпд","django, fastapi, flask, linux, postgresql, python"
+140378595,4,8,python,"алгоритмы и структуры данных, математическая статистика, машинное обучение","docker, git, java, kafka, kubernetes, postgresql, sql"
+140407430,15,2,"linux, python","bash, dkim, dmarc, dns, ksmg, postfix, siem, smtp, spf, tls, английский — b1 — средний, антиспам, антифишинг",
+140369476,9,4,"linux, mysql, postgresql, python","ansible, bash, clickhouse, prometheus, zabbix",
+139874564,7,2,sql,"ms excel, ms powerpoint, power pivot, power query, визуализация данных, формирование аналитической отчетности",python
+139762498,0,2,,,"python, sql"
+140244964,5,5,python,"golang, llm, ocr, vlm","api, docker, go, linux"
+140351701,5,4,"docker, python","gitlab ci, pytest, автоматизация тестирования","api, git"
+139627676,0,3,,,"postgresql, python, sql"
+135232429,0,1,,,python
+140232407,7,3,"docker, python","llama.cpp, ollama, rag-системы, sglang, vllm",git
