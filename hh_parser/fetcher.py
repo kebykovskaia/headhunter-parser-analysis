@@ -1,4 +1,5 @@
 """Сбор вакансий через HTML hh.ru (HH-Lux-InitialState) с обходом защиты."""
+
 from __future__ import annotations
 
 import html
@@ -53,11 +54,13 @@ class HHFetcher:
     def __init__(self, config: FetcherConfig | None = None):
         self.config = config or FetcherConfig()
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": self.config.user_agent,
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-            "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
-        })
+        self.session.headers.update(
+            {
+                "User-Agent": self.config.user_agent,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+            }
+        )
 
     def _get_proxy(self) -> dict[str, str] | None:
         if not self.config.proxies:
@@ -82,9 +85,7 @@ class HHFetcher:
 
         proxies = self._get_proxy()
         try:
-            response = self.session.get(
-                vacancy_url, timeout=self.config.timeout, proxies=proxies
-            )
+            response = self.session.get(vacancy_url, timeout=self.config.timeout, proxies=proxies)
             response.raise_for_status()
         except requests.exceptions.RequestException as e:
             logger.warning("Ошибка при загрузке страницы %s: %s", vacancy_url, e)
@@ -123,6 +124,7 @@ class HHFetcher:
         if template_tag and template_tag.text:
             try:
                 import html as html_module
+
                 data = json.loads(html_module.unescape(template_tag.text))
                 vacancy_data = data.get("vacancyFull", {}).get("vacancy", {})
                 raw_skills = vacancy_data.get("keySkills") or []
@@ -305,7 +307,9 @@ class HHFetcher:
                     if self.config.fetch_description and vacancy["url"]:
                         logger.info(
                             "  [%d/%d] Загрузка: %s...",
-                            idx, len(items), vacancy["name"][:60],
+                            idx,
+                            len(items),
+                            vacancy["name"][:60],
                         )
                         details = self._fetch_vacancy_details(vacancy["url"])
                         vacancy["description"] = details.get("description")

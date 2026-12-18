@@ -4,13 +4,28 @@ from pathlib import Path
 import pandas as pd
 
 skills = [
-    "Python", "Java", "C++",
-    "JavaScript", "Go", "PHP",
-    "SQL", "PostgreSQL", "MySQL",
-    "MongoDB", "Redis", "Django",
-    "Flask", "FastAPI", "React",
-    "Docker", "Kubernetes", "Git",
-    "Linux", "Kafka", "API"]
+    "Python",
+    "Java",
+    "C++",
+    "JavaScript",
+    "Go",
+    "PHP",
+    "SQL",
+    "PostgreSQL",
+    "MySQL",
+    "MongoDB",
+    "Redis",
+    "Django",
+    "Flask",
+    "FastAPI",
+    "React",
+    "Docker",
+    "Kubernetes",
+    "Git",
+    "Linux",
+    "Kafka",
+    "API",
+]
 
 
 def find_skills(x):
@@ -58,9 +73,14 @@ def load_data(file_path):
         raise ValueError("Не удалось прочитать JSON-файл.") from error
 
     required_columns = [
-        "id", "salary_from",
-        "salary_to", "area", "experience",
-        "description_clean", "key_skills"]
+        "id",
+        "salary_from",
+        "salary_to",
+        "area",
+        "experience",
+        "description_clean",
+        "key_skills",
+    ]
     missing_columns = []
 
     for column in required_columns:
@@ -105,11 +125,10 @@ def calculate_salary(df):
     """
     df = df.copy()
 
-    df["salary_estimate"] = df[
-        ["salary_from", "salary_to"]
-    ].mean(axis=1)
+    df["salary_estimate"] = df[["salary_from", "salary_to"]].mean(axis=1)
 
     return df
+
 
 # Ищем технические навыки в описаниях вакансий.
 def extract_skills(df):
@@ -122,9 +141,7 @@ def extract_skills(df):
     """
     df = df.copy()
 
-    df["extracted_skills"] = df[
-        "description_clean"
-    ].apply(find_skills)
+    df["extracted_skills"] = df["description_clean"].apply(find_skills)
 
     return df
 
@@ -214,7 +231,8 @@ def analyze_high_salary_skills(df):
     median_salary = salary_df["salary_estimate"].median()
 
     salary_df["salary_group"] = salary_df["salary_estimate"].apply(
-        lambda salary: "high" if salary >= median_salary else "low")
+        lambda salary: "high" if salary >= median_salary else "low"
+    )
     skill_counts = {}
 
     for _, row in salary_df.iterrows():
@@ -229,16 +247,14 @@ def analyze_high_salary_skills(df):
     results = []
 
     for skill, counts in skill_counts.items():
-        results.append({
-            "skill": skill,
-            "high_salary_count": counts["high"],
-            "low_salary_count": counts["low"]})
+        results.append(
+            {"skill": skill, "high_salary_count": counts["high"], "low_salary_count": counts["low"]}
+        )
 
     result_df = pd.DataFrame(results)
 
     if not result_df.empty:
-        result_df = result_df.sort_values(
-            by="high_salary_count", ascending=False)
+        result_df = result_df.sort_values(by="high_salary_count", ascending=False)
     return result_df
 
 
@@ -260,10 +276,15 @@ def analyze_keyword_salary(df):
 
     salary_df["keyword_count"] = salary_df["extracted_skills"].apply(len)
 
-    result_df = salary_df.groupby("keyword_count").agg(
-        vacancy_count=("id", "count"),
-        average_salary=("salary_estimate", "mean"),
-        median_salary=("salary_estimate", "median")).reset_index()
+    result_df = (
+        salary_df.groupby("keyword_count")
+        .agg(
+            vacancy_count=("id", "count"),
+            average_salary=("salary_estimate", "mean"),
+            median_salary=("salary_estimate", "median"),
+        )
+        .reset_index()
+    )
 
     result_df["average_salary"] = result_df["average_salary"].round(2)
 
@@ -301,13 +322,16 @@ def compare_skill_sources(df):
         only_key_skills = key_skills.difference(extracted_skills)
         only_description = extracted_skills.difference(key_skills)
 
-        comparison_results.append({
-            "id": row["id"],
-            "key_skills_count": len(key_skills),
-            "extracted_skills_count": len(extracted_skills),
-            "common_skills": ", ".join(sorted(common_skills)),
-            "only_key_skills": ", ".join(sorted(only_key_skills)),
-            "only_description": ", ".join(sorted(only_description))})
+        comparison_results.append(
+            {
+                "id": row["id"],
+                "key_skills_count": len(key_skills),
+                "extracted_skills_count": len(extracted_skills),
+                "common_skills": ", ".join(sorted(common_skills)),
+                "only_key_skills": ", ".join(sorted(only_key_skills)),
+                "only_description": ", ".join(sorted(only_description)),
+            }
+        )
 
     return pd.DataFrame(comparison_results)
 
@@ -347,17 +371,19 @@ def analyze_skill_combinations(df):
     results = []
 
     for combination, salaries in combination_data.items():
-        results.append({
-            "skill_combination": " + ".join(combination),
-            "vacancy_count": len(salaries),
-            "average_salary": round(sum(salaries) / len(salaries), 2),
-            "median_salary": round(pd.Series(salaries).median(), 2)})
+        results.append(
+            {
+                "skill_combination": " + ".join(combination),
+                "vacancy_count": len(salaries),
+                "average_salary": round(sum(salaries) / len(salaries), 2),
+                "median_salary": round(pd.Series(salaries).median(), 2),
+            }
+        )
 
     result_df = pd.DataFrame(results)
 
     if not result_df.empty:
-        result_df = result_df.sort_values(
-            by="vacancy_count", ascending=False)
+        result_df = result_df.sort_values(by="vacancy_count", ascending=False)
 
     return result_df
 
@@ -409,7 +435,8 @@ def main():
             "high_salary_skills.csv": high_salary_results,
             "keyword_salary_analysis.csv": keyword_salary_results,
             "skill_sources_comparison.csv": skill_comparison_results,
-            "skill_combinations.csv": combination_results}
+            "skill_combinations.csv": combination_results,
+        }
         saved_files = save_results(results, output_path)
         print("\nАнализ успешно завершён.")
         print(f"Создано файлов: {len(saved_files)}")

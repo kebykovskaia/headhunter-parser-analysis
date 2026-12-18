@@ -1,4 +1,5 @@
 """Точка входа с CLI: python -m hh_parser parse [аргументы]."""
+
 import argparse
 import logging
 import sys
@@ -28,23 +29,27 @@ def parse_args():
 
     subparsers = parser.add_subparsers(dest="command", help="Доступные команды")
 
-    parse_parser = subparsers.add_parser("parse", help="Запустить парсинг и сохранить в data/vacancies.json")
-    parse_parser.add_argument("--query", "-q", type=str, default="Python",
-                              help="Поисковый запрос")
-    parse_parser.add_argument("--area", "-a", type=int, default=1,
-                              help="ID региона (1 — Москва, 2 — СПб)")
-    parse_parser.add_argument("--max-vacancies", "-n", type=int, default=200,
-                              help="Макс. количество вакансий")
-    parse_parser.add_argument("--max-pages", type=int, default=12,
-                              help="Макс. страниц поиска")
-    parse_parser.add_argument("--delay-min", type=float, default=6.0,
-                              help="Мин. задержка между запросами, сек")
-    parse_parser.add_argument("--delay-max", type=float, default=12.0,
-                              help="Макс. задержка между запросами, сек")
-    parse_parser.add_argument("--no-description", action="store_true",
-                              help="Не загружать описания (быстрее)")
-    parse_parser.add_argument("--verbose", "-v", action="store_true",
-                              help="Подробные логи")
+    parse_parser = subparsers.add_parser(
+        "parse", help="Запустить парсинг и сохранить в data/vacancies.json"
+    )
+    parse_parser.add_argument("--query", "-q", type=str, default="Python", help="Поисковый запрос")
+    parse_parser.add_argument(
+        "--area", "-a", type=int, default=1, help="ID региона (1 — Москва, 2 — СПб)"
+    )
+    parse_parser.add_argument(
+        "--max-vacancies", "-n", type=int, default=200, help="Макс. количество вакансий"
+    )
+    parse_parser.add_argument("--max-pages", type=int, default=12, help="Макс. страниц поиска")
+    parse_parser.add_argument(
+        "--delay-min", type=float, default=6.0, help="Мин. задержка между запросами, сек"
+    )
+    parse_parser.add_argument(
+        "--delay-max", type=float, default=12.0, help="Макс. задержка между запросами, сек"
+    )
+    parse_parser.add_argument(
+        "--no-description", action="store_true", help="Не загружать описания (быстрее)"
+    )
+    parse_parser.add_argument("--verbose", "-v", action="store_true", help="Подробные логи")
 
     return parser.parse_args()
 
@@ -70,15 +75,17 @@ def print_summary(dataset, output_path: str):
 
     if dataset:
         salaries = [v for v in dataset if v.salary_from is not None]
-        print(f"\n💰 Вакансий с зарплатой: {len(salaries)}/{len(dataset)} "
-              f"({len(salaries)*100//len(dataset)}%)")
+        print(
+            f"\n💰 Вакансий с зарплатой: {len(salaries)}/{len(dataset)} "
+            f"({len(salaries) * 100 // len(dataset)}%)"
+        )
 
         if salaries:
             sal_from = [v.salary_from for v in salaries if v.salary_from]
             if sal_from:
                 print(f"   Мин. зарплата: {min(sal_from):,.0f}")
                 print(f"   Макс. зарплата: {max(sal_from):,.0f}")
-                print(f"   Медиана: {sorted(sal_from)[len(sal_from)//2]:,.0f}")
+                print(f"   Медиана: {sorted(sal_from)[len(sal_from) // 2]:,.0f}")
 
         areas = {}
         for v in dataset:
@@ -128,6 +135,7 @@ def run_parse(args):
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     import json
+
     records = [v.model_dump() for v in dataset]
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=2)

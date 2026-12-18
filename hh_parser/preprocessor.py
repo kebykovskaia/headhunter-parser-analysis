@@ -1,4 +1,5 @@
 """Очистка текста, лемматизация, нормализация навыков."""
+
 from __future__ import annotations
 
 import re

@@ -1,4 +1,5 @@
 """Публичный API пакета hh_parser."""
+
 from .fetcher import FetcherConfig, HHFetcher
 from .pipeline import build_dataset, save_to_json
 from .preprocessor import lemmatize, normalize_skills, raw_to_clean, strip_html

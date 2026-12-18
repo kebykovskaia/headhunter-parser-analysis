@@ -1,4 +1,5 @@
 """Тесты парсера hh.ru: парсинг HTML, извлечение полей, поиск."""
+
 from __future__ import annotations
 
 import json
@@ -16,6 +17,7 @@ from hh_parser.fetcher import (
 )
 
 # ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+
 
 def make_search_html(data: dict) -> str:
     """Обернуть данные в HTML с <template id="HH-Lux-InitialState">.
@@ -162,6 +164,7 @@ def fetcher():
 
 # ===== ТЕСТЫ _parse_search_page =====
 
+
 class TestParseSearchPage:
     """_parse_search_page — метод экземпляра (не staticmethod),
     поэтому вызываем через созданный HHFetcher."""
@@ -184,11 +187,7 @@ class TestParseSearchPage:
         assert items == []
 
     def test_parse_search_page_invalid_json(self, fetcher):
-        html = (
-            '<html><body>'
-            '<template id="HH-Lux-InitialState">not json</template>'
-            '</body></html>'
-        )
+        html = '<html><body><template id="HH-Lux-InitialState">not json</template></body></html>'
         items = fetcher._parse_search_page(html)
         assert items == []
 
@@ -200,6 +199,7 @@ class TestParseSearchPage:
 
 
 # ===== ТЕСТЫ _extract_vacancy_from_search (staticmethod) =====
+
 
 class TestExtractVacancyFromSearch:
     """_extract_vacancy_from_search — @staticmethod, вызываем через класс."""
@@ -232,7 +232,9 @@ class TestExtractVacancyFromSearch:
         assert result["area"] == {"name": "Санкт-Петербург"}  # строка
         assert result["experience"] == {"name": "Более 6 лет"}  # dict с name
         assert result["key_skills"] == [
-            {"name": "Python"}, {"name": "Django"}, {"name": "PostgreSQL"}
+            {"name": "Python"},
+            {"name": "Django"},
+            {"name": "PostgreSQL"},
         ]
 
     def test_extract_none_fields(self):
@@ -278,8 +280,8 @@ class TestExtractVacancyFromSearch:
 
 # ===== ТЕСТЫ _extract_skills_from_html (staticmethod) =====
 
-class TestExtractSkillsFromHtml:
 
+class TestExtractSkillsFromHtml:
     def test_extract_skills_from_initial_state(self):
         skills = HHFetcher._extract_skills_from_html(VACANCY_HTML)
         assert skills == ["SQL", "Python", "Tableau", "FineBI", "A/B тесты", "Superset"]
@@ -309,8 +311,8 @@ class TestExtractSkillsFromHtml:
 
 # ===== ТЕСТЫ _fetch_vacancy_details =====
 
-class TestFetchVacancyDetails:
 
+class TestFetchVacancyDetails:
     @responses.activate
     def test_fetch_details_success(self, fetcher):
         url = "https://hh.ru/vacancy/140129923"
@@ -328,7 +330,8 @@ class TestFetchVacancyDetails:
         """Важно: requests.exceptions.ConnectionError, а не встроенный."""
         url = "https://hh.ru/vacancy/140129923"
         responses.add(
-            responses.GET, url,
+            responses.GET,
+            url,
             body=requests.exceptions.ConnectionError("Network error"),
         )
 
@@ -355,6 +358,7 @@ class TestFetchVacancyDetails:
 
 
 # ===== ТЕСТЫ search =====
+
 
 class TestSearch:
     """search() вызывает _parse_search_page, который ждёт HTML
@@ -401,9 +405,7 @@ class TestSearch:
         responses.add(
             responses.GET,
             HH_SEARCH_URL,
-            body=make_search_html(
-                {"vacancySearchResult": {"vacancies": vacancies_page1}}
-            ),
+            body=make_search_html({"vacancySearchResult": {"vacancies": vacancies_page1}}),
             status=200,
         )
 
@@ -454,18 +456,22 @@ class TestSearch:
             responses.GET,
             HH_SEARCH_URL,
             body=make_search_html(
-                {"vacancySearchResult": {"vacancies": [
-                    {
-                        "vacancyId": 1,
-                        "name": "Vacancy 1",
-                        "company": {"name": "Company"},
-                        "links": {"desktop": "https://hh.ru/vacancy/1"},
-                        "compensation": None,
-                        "area": {"name": "Москва"},
-                        "workExperience": "between1And3",
-                        "keySkills": [],
+                {
+                    "vacancySearchResult": {
+                        "vacancies": [
+                            {
+                                "vacancyId": 1,
+                                "name": "Vacancy 1",
+                                "company": {"name": "Company"},
+                                "links": {"desktop": "https://hh.ru/vacancy/1"},
+                                "compensation": None,
+                                "area": {"name": "Москва"},
+                                "workExperience": "between1And3",
+                                "keySkills": [],
+                            }
+                        ]
                     }
-                ]}}
+                }
             ),
             status=200,
         )
@@ -485,8 +491,8 @@ class TestSearch:
 
 # ===== ТЕСТЫ FetcherConfig =====
 
-class TestFetcherConfig:
 
+class TestFetcherConfig:
     def test_default_config(self):
         cfg = FetcherConfig()
         assert cfg.max_vacancies == 100
@@ -513,8 +519,8 @@ class TestFetcherConfig:
 
 # ===== ТЕСТЫ _get_proxy =====
 
-class TestGetProxy:
 
+class TestGetProxy:
     def test_no_proxies(self):
         cfg = FetcherConfig(proxies=None)
         fetcher = HHFetcher(cfg)

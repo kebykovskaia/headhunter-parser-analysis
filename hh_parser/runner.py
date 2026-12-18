@@ -1,4 +1,5 @@
 """Программный запуск парсера — одна функция для аналитика."""
+
 from __future__ import annotations
 
 import json

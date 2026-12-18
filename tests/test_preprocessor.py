@@ -1,4 +1,5 @@
 """Тесты модуля предобработки: очистка HTML, лемматизация, навыки, схема."""
+
 from __future__ import annotations
 
 import pytest
@@ -11,7 +12,7 @@ from hh_parser.preprocessor import (
     strip_html,
 )
 
-#strip_html
+# strip_html
 
 
 class TestStripHtml:
