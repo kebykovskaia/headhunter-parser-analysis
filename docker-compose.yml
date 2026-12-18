@@ -1,0 +1,13 @@
+name: aip-dashboard
+services:
+  dashboard:
+    build: .
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8501/_stcore/health',timeout=3).read() == b'ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12

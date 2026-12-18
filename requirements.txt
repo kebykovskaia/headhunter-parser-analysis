@@ -1,6 +1,14 @@
-requests>=2.31
-beautifulsoup4>=4.12
-pymorphy3>=2.0
-pydantic>=2.5
+# Парсер
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5
+pymorphy3>=2.0,<3
+pydantic>=2.5,<3
+tenacity>=8.2,<10
+# Анализ и интерфейс
+pandas==2.2.3
+streamlit==1.45.1
+# Проверки
+docker>=7.1,<8
 pytest>=7.4
 ruff>=0.4
+responses>=0.24
