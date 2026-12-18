@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!hh_parser/
+!hh_parser/*.py
+!hhru_analytics/
+!hhru_analytics/analytics.py
+!hh_dashboard/
+!hh_dashboard/*.py
+!hh_dashboard/vacancies.json
+**/__pycache__/**
