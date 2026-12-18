@@ -5,7 +5,6 @@ import json
 import logging
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List
 
 from .fetcher import FetcherConfig, HHFetcher
 from .preprocessor import raw_to_clean
@@ -25,7 +24,7 @@ class ParseResult:
     file_path: str
     query: str
     area: int
-    vacancies: List[Dict]
+    vacancies: list[dict]
 
 
 def run_parser(
@@ -68,7 +67,7 @@ def run_parser(
     raw_items = fetcher.search(query, area=area)
     logger.info("Сырых вакансий с поиска: %d", len(raw_items))
 
-    vacancies: List[Dict] = []
+    vacancies: list[dict] = []
     for raw in raw_items:
         try:
             cleaned = raw_to_clean(raw)
@@ -95,7 +94,7 @@ def run_parser(
     )
 
 
-def load_parsed(path: str = DEFAULT_OUTPUT_PATH) -> List[Dict]:
+def load_parsed(path: str = DEFAULT_OUTPUT_PATH) -> list[dict]:
     """Загрузить сохранённый JSON с вакансиями.
 
     По умолчанию загружает из data/vacancies.json.
@@ -107,12 +106,12 @@ def load_parsed(path: str = DEFAULT_OUTPUT_PATH) -> List[Dict]:
         return json.load(f)
 
 
-def to_pandas(vacancies: List[Dict]):
+def to_pandas(vacancies: list[dict]):
     """Конвертировать список вакансий в pandas DataFrame."""
     try:
         import pandas as pd
-    except ImportError:
-        raise ImportError("Установите pandas: pip install pandas")
+    except ImportError as e:
+        raise ImportError("Установите pandas: pip install pandas") from e
 
     df = pd.DataFrame(vacancies)
     if "key_skills" in df.columns:

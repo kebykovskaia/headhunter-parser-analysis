@@ -1,12 +1,19 @@
 import pandas as pd
 import pytest
-
 from analytics import (
-    find_skills, load_data, clean_data,
-    calculate_salary, extract_skills, analyze_skill_counts,
-    analyze_key_skills, analyze_high_salary_skills,
-    analyze_keyword_salary, compare_skill_sources,
-    analyze_skill_combinations, save_results)
+    analyze_high_salary_skills,
+    analyze_key_skills,
+    analyze_keyword_salary,
+    analyze_skill_combinations,
+    analyze_skill_counts,
+    calculate_salary,
+    clean_data,
+    compare_skill_sources,
+    extract_skills,
+    find_skills,
+    load_data,
+    save_results,
+)
 
 
 def test_find_skills_detects_technical_skills():

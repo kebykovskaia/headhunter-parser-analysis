@@ -9,12 +9,11 @@ import requests
 import responses
 
 from hh_parser.fetcher import (
-    HH_SEARCH_URL,
     _EXPERIENCE_MAP,
+    HH_SEARCH_URL,
     FetcherConfig,
     HHFetcher,
 )
-
 
 # ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
 

@@ -84,7 +84,7 @@ def print_summary(dataset, output_path: str):
         for v in dataset:
             area = v.area or "Не указан"
             areas[area] = areas.get(area, 0) + 1
-        print(f"\n🌍 Топ регионов:")
+        print("\n🌍 Топ регионов:")
         for area, count in sorted(areas.items(), key=lambda x: -x[1])[:5]:
             print(f"   {area}: {count}")
 

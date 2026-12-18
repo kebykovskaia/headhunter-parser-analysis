@@ -1,5 +1,6 @@
-import pandas as pd
 from pathlib import Path
+
+import pandas as pd
 
 # Загрузка нового набора данных
 file_path = Path(__file__).parent / "vacancies.json"

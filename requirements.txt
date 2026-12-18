@@ -5,8 +5,8 @@ pymorphy3>=2.0,<3
 pydantic>=2.5,<3
 tenacity>=8.2,<10
 # Анализ и интерфейс
-pandas==2.2.3
-streamlit==1.45.1
+pandas>=2.2.3
+streamlit>=1.45.1
 # Проверки
 docker>=7.1,<8
 pytest>=7.4

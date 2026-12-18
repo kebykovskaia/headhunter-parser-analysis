@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import Iterable, List, Optional
+from collections.abc import Iterable
 
 from bs4 import BeautifulSoup
 
@@ -18,7 +18,7 @@ _WHITESPACE_RE = re.compile(r"\s+")
 _NON_WORD_RE = re.compile(r"[^0-9a-zA-Zа-яА-ЯёЁ\-]+")
 
 
-def strip_html(text: Optional[str]) -> str:
+def strip_html(text: str | None) -> str:
     """Удаляет HTML-теги и декодирует сущности."""
     if not text:
         return ""
@@ -33,7 +33,7 @@ def normalize_unicode(text: str) -> str:
     return unicodedata.normalize("NFKC", text)
 
 
-def lemmatize(text: str, *, stop_words: Optional[Iterable[str]] = None) -> str:
+def lemmatize(text: str, *, stop_words: Iterable[str] | None = None) -> str:
     """Лемматизация русского текста."""
     if not text:
         return ""
@@ -48,7 +48,7 @@ def lemmatize(text: str, *, stop_words: Optional[Iterable[str]] = None) -> str:
         return " ".join(t for t in tokens if t not in stop)
 
     morph = pymorphy3.MorphAnalyzer()
-    lemmas: List[str] = []
+    lemmas: list[str] = []
     for tok in tokens:
         if tok in stop:
             continue
@@ -57,20 +57,17 @@ def lemmatize(text: str, *, stop_words: Optional[Iterable[str]] = None) -> str:
     return " ".join(lemmas)
 
 
-def normalize_skills(skills: Optional[Iterable]) -> List[str]:
+def normalize_skills(skills: Iterable | None) -> list[str]:
     """Унификация списка навыков."""
     if not skills:
         return []
     seen = set()
-    out: List[str] = []
+    out: list[str] = []
     for raw in skills:
         if raw is None:
             continue
         # Поддержка словарей {"name": "SQL"}
-        if isinstance(raw, dict):
-            s = raw.get("name") or raw.get("value") or ""
-        else:
-            s = str(raw)
+        s = raw.get("name") or raw.get("value") or "" if isinstance(raw, dict) else str(raw)
         s = s.strip().lower()
         s = re.sub(r"\s+", " ", s)
         if not s or s in seen:

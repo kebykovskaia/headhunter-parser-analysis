@@ -8,7 +8,7 @@ import random
 import re
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
@@ -44,13 +44,13 @@ class FetcherConfig:
     max_vacancies: int = 100
     items_per_page: int = 50
     fetch_description: bool = True
-    proxies: Optional[List[str]] = None
+    proxies: list[str] | None = None
 
 
 class HHFetcher:
     """Парсер вакансий через HTML hh.ru."""
 
-    def __init__(self, config: Optional[FetcherConfig] = None):
+    def __init__(self, config: FetcherConfig | None = None):
         self.config = config or FetcherConfig()
         self.session = requests.Session()
         self.session.headers.update({
@@ -59,7 +59,7 @@ class HHFetcher:
             "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
         })
 
-    def _get_proxy(self) -> Optional[Dict[str, str]]:
+    def _get_proxy(self) -> dict[str, str] | None:
         if not self.config.proxies:
             return None
         proxy_url = random.choice(self.config.proxies)
@@ -69,13 +69,13 @@ class HHFetcher:
         delay = random.uniform(self.config.delay_min, self.config.delay_max) * multiplier
         time.sleep(delay)
 
-    def _fetch_vacancy_details(self, vacancy_url: str) -> Dict[str, Any]:
+    def _fetch_vacancy_details(self, vacancy_url: str) -> dict[str, Any]:
         """Получить описание И навыки со страницы полной вакансии.
 
         Возвращает:
             {"description": str|None, "key_skills": List[str]}
         """
-        result: Dict[str, Any] = {"description": None, "key_skills": []}
+        result: dict[str, Any] = {"description": None, "key_skills": []}
 
         if not vacancy_url:
             return result
@@ -108,14 +108,14 @@ class HHFetcher:
         return result
 
     @staticmethod
-    def _extract_skills_from_html(html: str) -> List[str]:
+    def _extract_skills_from_html(html: str) -> list[str]:
         """Извлечь ключевые навыки со страницы полной вакансии.
 
         Использует два источника:
         1. HH-Lux-InitialState (JSON внутри <template>)
         2. HTML-селектор li[data-qa='skills-element'] (fallback)
         """
-        skills: List[str] = []
+        skills: list[str] = []
         soup = BeautifulSoup(html, "html.parser")
 
         # Источник 1: HH-Lux-InitialState
@@ -151,7 +151,7 @@ class HHFetcher:
 
         return skills
 
-    def _parse_search_page(self, html_text: str) -> List[Dict[str, Any]]:
+    def _parse_search_page(self, html_text: str) -> list[dict[str, Any]]:
         """Парсинг страницы поиска через HH-Lux-InitialState."""
         soup = BeautifulSoup(html_text, "html.parser")
         template_tag = soup.find("template", id="HH-Lux-InitialState")
@@ -175,7 +175,7 @@ class HHFetcher:
 
     # ===== УСТОЙЧИВОЕ ИЗВЛЕЧЕНИЕ ПОЛЕЙ =====
     @staticmethod
-    def _extract_vacancy_from_search(item: Dict[str, Any]) -> Dict[str, Any]:
+    def _extract_vacancy_from_search(item: dict[str, Any]) -> dict[str, Any]:
         """Извлечь поля вакансии из элемента поиска.
 
         Устойчив к разным форматам полей: словарь, строка, None.
@@ -236,7 +236,7 @@ class HHFetcher:
 
         # Навыки
         key_skills_raw = item.get("keySkills") or []
-        skills: List[str] = []
+        skills: list[str] = []
         if isinstance(key_skills_raw, list):
             for s in key_skills_raw:
                 if isinstance(s, dict):
@@ -258,9 +258,9 @@ class HHFetcher:
         }
 
     # ===== ПУБЛИЧНЫЙ МЕТОД ПОИСКА =====
-    def search(self, query: str, *, area: int = 1) -> List[Dict[str, Any]]:
+    def search(self, query: str, *, area: int = 1) -> list[dict[str, Any]]:
         """Поиск вакансий с пагинацией."""
-        all_vacancies: List[Dict[str, Any]] = []
+        all_vacancies: list[dict[str, Any]] = []
         base_url = HH_SEARCH_URL
 
         for page in range(self.config.max_pages):
